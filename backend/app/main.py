@@ -13,9 +13,14 @@ app = FastAPI(
     version="1.0.0",
 )
 
+import os
+
+FRONTEND_URL = os.getenv("FRONTEND_URL", "http://localhost:5173,https://automated-resume-rho.vercel.app")
+origins = [origin.strip() for origin in FRONTEND_URL.split(",") if origin.strip()]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

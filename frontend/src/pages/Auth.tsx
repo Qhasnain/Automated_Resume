@@ -256,7 +256,7 @@ function Auth() {
               />
             </div>
 
-            <button type="submit" disabled={loading} className="btn-primary w-full py-3 mt-2 flex justify-center items-center gap-2">
+            <button type="submit" disabled={loading} className="btn-primary w-full py-3 mt-2 min-h-[48px] flex justify-center items-center gap-2">
               {loading ? 'Processing...' : (isLogin ? 'Sign In' : 'Create Account')}
               {!loading && <ArrowRight className="w-5 h-5" />}
             </button>

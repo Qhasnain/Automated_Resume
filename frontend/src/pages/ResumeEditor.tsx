@@ -47,6 +47,7 @@ export default function ResumeEditor() {
   const queryClient = useQueryClient();
   
   const [activeTab, setActiveTab] = useState<'layout' | 'ats'>('layout');
+  const [mobileView, setMobileView] = useState<'preview' | 'tools'>('preview');
   const [template, setTemplate] = useState('modern');
   const [layout, setLayout] = useState(DEFAULT_LAYOUT);
   const [zoom, setZoom] = useState(1);
@@ -276,9 +277,9 @@ export default function ResumeEditor() {
         </div>
       </div>
 
-      <div className="flex-1 flex overflow-hidden">
+      <div className="flex-1 flex flex-col lg:flex-row overflow-hidden relative">
         {/* Left Panel */}
-        <div className="w-[350px] bg-surface border-r border-border overflow-y-auto print:hidden flex flex-col relative z-0">
+        <div className={`w-full lg:w-[350px] bg-surface border-r border-border overflow-y-auto print:hidden flex-col relative z-0 ${mobileView === 'tools' ? 'flex' : 'hidden lg:flex'}`}>
           <div className="flex border-b border-border">
             <button 
               className={`flex-1 py-3 text-sm font-semibold transition-colors border-b-2 ${activeTab === 'layout' ? 'border-primary text-primary' : 'border-transparent text-muted hover:text-text'}`}
@@ -373,7 +374,7 @@ export default function ResumeEditor() {
         </div>
 
         {/* Right Panel - Live Preview / Form Mode */}
-        <div className="flex-1 overflow-y-auto bg-background p-8 flex justify-center print:p-0 print:bg-white print:overflow-visible items-start relative">
+        <div className={`flex-1 overflow-y-auto bg-background p-4 sm:p-8 flex-col items-center print:block print:p-0 print:bg-white print:overflow-visible relative ${mobileView === 'preview' ? 'flex' : 'hidden lg:flex'}`}>
           {isFormMode ? (
             <div className="w-full max-w-2xl bg-white rounded-2xl shadow-sm border border-border p-8 animate-in fade-in zoom-in duration-300">
                <h2 className="text-2xl font-bold mb-6 text-text-primary">Classic Form Editor</h2>
@@ -392,6 +393,12 @@ export default function ResumeEditor() {
             </div>
           )}
         </div>
+      </div>
+      
+      {/* Mobile Nav */}
+      <div className="lg:hidden flex border-t border-border bg-surface shrink-0 print:hidden">
+        <button onClick={() => setMobileView('preview')} className={`flex-1 py-3 text-sm font-semibold transition-colors border-t-2 ${mobileView === 'preview' ? 'text-primary border-primary bg-primary/5' : 'text-muted border-transparent'}`}>Preview & Edit</button>
+        <button onClick={() => setMobileView('tools')} className={`flex-1 py-3 text-sm font-semibold transition-colors border-t-2 ${mobileView === 'tools' ? 'text-primary border-primary bg-primary/5' : 'text-muted border-transparent'}`}>Tools & Layout</button>
       </div>
     </div>
   );

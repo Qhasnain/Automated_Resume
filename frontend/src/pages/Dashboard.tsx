@@ -410,8 +410,8 @@ const Dashboard = () => {
       )}
 
       {/* Main Content */}
-      <div className="md:ml-64 flex-1 overflow-y-auto min-h-screen pt-16 md:pt-0">
-        <div className="p-8 max-w-6xl mx-auto">
+      <div className="md:ml-64 flex-1 overflow-y-auto min-h-screen pt-16 md:pt-0 w-full overflow-x-hidden">
+        <div className="p-4 sm:p-6 md:p-8 max-w-6xl mx-auto w-full">
           <AnimatePresence mode="wait">
             {activeTab === 'dashboard' && renderDashboardTab()}
             {activeTab === 'resumes' && renderResumesTab()}

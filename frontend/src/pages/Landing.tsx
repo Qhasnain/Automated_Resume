@@ -6,6 +6,7 @@ import {
   ChevronDown, Star, Sparkles, LayoutTemplate, Bot, Shield,
   ArrowRight, Menu, X, Cpu, BarChart, PenTool
 } from 'lucide-react';
+import { useAuth } from '../contexts/AuthContext';
 import { cn } from '../utils/cn';
 
 const fadeIn = {
@@ -25,6 +26,9 @@ const staggerContainer = {
 export default function Landing() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
+  const { isAuthenticated } = useAuth();
+
+  const getStartedLink = isAuthenticated ? "/dashboard" : "/auth?mode=register";
 
   const toggleFaq = (index: number) => {
     setOpenFaq(openFaq === index ? null : index);
@@ -82,9 +86,9 @@ export default function Landing() {
             </div>
 
             <div className="hidden md:flex items-center space-x-4">
-              <Link to="/auth?mode=login" className="text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors">Login</Link>
-              <Link to="/auth?mode=register" className="btn-primary px-4 py-2 text-sm font-medium rounded-full bg-blue-600 text-white hover:bg-blue-700 transition-all shadow-sm hover:shadow-md">
-                Get Started Free
+              {!isAuthenticated && <Link to="/auth?mode=login" className="text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors">Login</Link>}
+              <Link to={getStartedLink} className="btn-primary px-4 py-2 min-h-[44px] flex items-center text-sm font-medium rounded-full bg-blue-600 text-white hover:bg-blue-700 transition-all shadow-sm hover:shadow-md">
+                {isAuthenticated ? "Dashboard" : "Get Started Free"}
               </Link>
             </div>
 
@@ -97,23 +101,46 @@ export default function Landing() {
           </div>
         </div>
 
-        {/* Mobile Nav */}
+        {/* Mobile Nav Slide-in Drawer */}
         <AnimatePresence>
           {isMobileMenuOpen && (
-            <motion.div 
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: "auto" }}
-              exit={{ opacity: 0, height: 0 }}
-              className="md:hidden bg-white border-b border-slate-200"
-            >
-              <div className="px-4 pt-2 pb-4 space-y-3">
-                <a href="#features" className="block text-base font-medium text-slate-600">Features</a>
-                <div className="pt-4 border-t border-slate-100 flex flex-col space-y-2">
-                  <Link to="/auth?mode=login" className="block text-center text-base font-medium text-slate-600 py-2">Login</Link>
-                  <Link to="/auth?mode=register" className="block text-center text-base font-medium bg-blue-600 text-white rounded-lg py-2">Get Started Free</Link>
+            <>
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                className="fixed inset-0 bg-slate-900/50 z-40 md:hidden"
+                onClick={() => setIsMobileMenuOpen(false)}
+              />
+              <motion.div 
+                initial={{ x: "100%" }}
+                animate={{ x: 0 }}
+                exit={{ x: "100%" }}
+                transition={{ type: "spring", bounce: 0, duration: 0.3 }}
+                className="fixed top-0 right-0 w-[280px] h-full bg-white z-50 md:hidden shadow-2xl flex flex-col"
+              >
+                <div className="flex items-center justify-between p-4 border-b border-slate-100">
+                  <span className="font-display font-bold text-lg text-slate-900">Menu</span>
+                  <button onClick={() => setIsMobileMenuOpen(false)} className="p-2 -mr-2 text-slate-500 hover:text-slate-900 min-w-[44px] min-h-[44px] flex items-center justify-center">
+                    <X className="w-6 h-6" />
+                  </button>
                 </div>
-              </div>
-            </motion.div>
+                <div className="p-4 space-y-4 flex-1 overflow-y-auto">
+                  <a href="#features" onClick={() => setIsMobileMenuOpen(false)} className="block w-full py-3 text-base font-medium text-slate-700 hover:text-blue-600 transition-colors border-b border-slate-50">Features</a>
+                  
+                  <div className="pt-6 flex flex-col space-y-3">
+                    {!isAuthenticated && (
+                      <Link to="/auth?mode=login" className="w-full py-3.5 flex items-center justify-center text-base font-medium text-slate-700 bg-slate-50 rounded-xl hover:bg-slate-100 transition-colors">
+                        Login
+                      </Link>
+                    )}
+                    <Link to={getStartedLink} className="w-full py-3.5 flex items-center justify-center text-base font-medium bg-blue-600 text-white rounded-xl hover:bg-blue-700 transition-colors shadow-sm">
+                      {isAuthenticated ? "Go to Dashboard" : "Get Started Free"}
+                    </Link>
+                  </div>
+                </div>
+              </motion.div>
+            </>
           )}
         </AnimatePresence>
       </nav>
@@ -147,8 +174,8 @@ export default function Landing() {
             </p>
             
             <div className="flex flex-col sm:flex-row items-center justify-center space-y-4 sm:space-y-0 sm:space-x-4">
-              <Link to="/auth?mode=register" className="btn-primary w-full sm:w-auto px-8 py-4 text-base font-semibold rounded-full bg-blue-600 text-white hover:bg-blue-700 transition-all shadow-lg hover:shadow-blue-500/25 flex items-center justify-center">
-                Start Building Free <ArrowRight className="ml-2 w-4 h-4" />
+              <Link to={getStartedLink} className="btn-primary w-full sm:w-auto px-8 py-4 min-h-[56px] text-base font-semibold rounded-full bg-blue-600 text-white hover:bg-blue-700 transition-all shadow-lg hover:shadow-blue-500/25 flex items-center justify-center">
+                {isAuthenticated ? "Go to Dashboard" : "Start Building Free"} <ArrowRight className="ml-2 w-4 h-4" />
               </Link>
             </div>
           </motion.div>
