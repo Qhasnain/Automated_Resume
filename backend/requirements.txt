@@ -5,6 +5,9 @@ psycopg2-binary
 alembic
 python-dotenv
 google-generativeai
+google-auth
+requests
+bcrypt
 pydantic
 pydantic-settings
 python-multipart
